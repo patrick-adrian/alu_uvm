@@ -1,5 +1,5 @@
-`include "uvm_macros.svh"
 import uvm_pkg::*;
+import alu_tb_pkg::*;
 
 module tb_top;
     logic clk = 0;
@@ -9,6 +9,7 @@ module tb_top;
     alu dut (.a(alu_if_inst.a), .b(alu_if_inst.b), .op(alu_if_inst.op), .result(alu_if_inst.result));
 
     initial begin
-        run_test("alu_test");
+        uvm_config_db#(virtual alu_if)::set(null, "uvm_test_top.env.agent", "vif", alu_if_inst);
+        run_test();
     end
 endmodule

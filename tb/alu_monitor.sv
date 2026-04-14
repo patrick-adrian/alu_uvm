@@ -11,13 +11,13 @@ class alu_monitor extends uvm_monitor;
     task run_phase(uvm_phase phase);
         alu_transaction tr;
         forever begin
+            @(posedge vif.clk);
             tr = alu_transaction::type_id::create("tr");
             tr.a = vif.a;
             tr.b = vif.b;
             tr.op = vif.op;
             tr.result = vif.result;
             mon_ap.write(tr);
-            #5;
         end
     endtask
 endclass

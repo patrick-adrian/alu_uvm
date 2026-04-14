@@ -8,13 +8,14 @@ class alu_test extends uvm_test;
     endfunction
 
     function void build_phase(uvm_phase phase);
+        super.build_phase(phase);
         env = alu_env::type_id::create("env", this);
     endfunction
 
     task run_phase(uvm_phase phase);
         phase.raise_objection(this);
         seq = alu_sequence::type_id::create("seq");
-        seq.start(env.agent.drv);
+        seq.start(env.agent.sqr);
         #10;
         phase.drop_objection(this);
     endtask

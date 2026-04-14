@@ -10,10 +10,11 @@ class alu_driver extends uvm_driver #(alu_transaction);
         alu_transaction tr;
         forever begin
             seq_item_port.get_next_item(tr);
+            @(negedge vif.clk);
             vif.a = tr.a;
             vif.b = tr.b;
             vif.op = tr.op;
-            #1; // wait for combinational logic
+            @(posedge vif.clk);
             tr.result = vif.result;
             seq_item_port.item_done();
         end
